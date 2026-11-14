@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>End-Sem Exam Timetable</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            padding: 20px;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header .current-date {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 50px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 2px;
+        }
+
+        .exam-card {
+            position: relative;
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .exam-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+        }
+
+        .exam-card.completed {
+            opacity: 0.5;
+            background: #f5f5f5;
+        }
+
+        .exam-card.completed::after {
+            content: '✓ COMPLETED';
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #4caf50;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.75em;
+            font-weight: bold;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -38px;
+            top: 25px;
+            width: 20px;
+            height: 20px;
+            background: #667eea;
+            border: 4px solid white;
+            border-radius: 50%;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+            z-index: 1;
+        }
+
+        .exam-card.completed .timeline-dot {
+            background: #4caf50;
+        }
+
+        .course-code {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+
+        .exam-card.completed .course-code {
+            color: #888;
+        }
+
+        .course-name {
+            font-size: 1.1em;
+            color: #555;
+            margin-bottom: 3px;
+        }
+
+        .professor {
+            font-size: 0.95em;
+            color: #888;
+            margin-bottom: 20px;
+        }
+
+        .professor a {
+            color: #667eea;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .professor a:hover {
+            color: #764ba2;
+            text-decoration: underline;
+        }
+
+        .exam-card.completed .professor a {
+            color: #888;
+        }
+
+        .exam-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid #f0f0f0;
+        }
+
+        .detail-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .detail-label {
+            font-size: 0.75em;
+            text-transform: uppercase;
+            color: #999;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 5px;
+        }
+
+        .detail-value {
+            font-size: 1.1em;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .exam-card.completed .detail-value {
+            color: #888;
+        }
+
+        .countdown {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 0.9em;
+            margin-top: 15px;
+            display: inline-block;
+            font-weight: 600;
+        }
+
+        .exam-card.completed .countdown {
+            display: none;
+        }
+
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .timeline {
+                padding-left: 40px;
+            }
+
+            .timeline::before {
+                left: 15px;
+            }
+
+            .timeline-dot {
+                left: -33px;
+                width: 16px;
+                height: 16px;
+            }
+
+            .exam-card {
+                padding: 20px;
+            }
+
+            .course-code {
+                font-size: 1.5em;
+            }
+
+            .exam-details {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+        }
+
+        .stats {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            text-align: center;
+            color: white;
+            backdrop-filter: blur(10px);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 15px;
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 600px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 End-Sem Exam Timetable</h1>
+            <div class="current-date" id="currentDate"></div>
+        </div>
+
+        <div class="stats">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number" id="totalExams">5</div>
+                    <div class="stat-label">Total Exams</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="completedExams">0</div>
+                    <div class="stat-label">Completed</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="remainingExams">5</div>
+                    <div class="stat-label">Remaining</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="timeline" id="timeline"></div>
+    </div>
+
+    <script>
+        // Fill in professor / profile for each course if you want them shown.
+        const exams = [
+            {
+                code: 'SDS516 - Non-Parametric Inference',
+                professor: 'Subhra Sankar Dhar',
+                profile: 'https://www.iitk.ac.in/subhra-sankar-dhar',
+                date: '2026-11-17',
+                time: '08:00-11:00',
+                venue: 'L18',
+                seat: '128'
+            },
+            {
+                code: 'MSO205 - Introduction to Probability Theory',
+                professor: 'Arnab Hazra',
+                profile: 'https://www.iitk.ac.in/arnab-hazra',
+                date: '2026-11-18',
+                time: '17:00-20:00',
+                venue: 'L18',
+                seat: 'TBD'
+            },
+            {
+                code: 'SDS515 - Inference II',
+                professor: 'Neeraj Misra',
+                profile: 'https://www.iitk.ac.in/neeraj-misra',
+                date: '2026-11-20',
+                time: '12:30-15:30',
+                venue: 'L2',
+                seat: 'TBD'
+            },
+            {
+                code: 'MTH409 - Computer Programming and Data Structures',
+                professor: 'B V Rathish Kumar',
+                profile: 'https://www.iitk.ac.in/rathish-kumar-b-v',
+                date: '2026-11-22',
+                time: '12:30-15:30',
+                venue: 'L2',
+                seat: 'TBD'
+            },
+            {
+                code: 'SDS433 - Analysis – I',
+                professor: 'Sasmita Patnaik',
+                profile: 'https://home.iitk.ac.in/~sasmita/',
+                date: '2026-11-23',
+                time: '17:00-20:00',
+                venue: 'L7',
+                seat: 'TBD'
+            }
+        ];
+
+        // Parse "YYYY-MM-DD" as a local date (avoids UTC shifts)
+        function parseLocalDate(dateStr) {
+            const [y, m, d] = dateStr.split('-').map(Number);
+            return new Date(y, m - 1, d);
+        }
+
+        function formatDate(dateStr) {
+            const date = parseLocalDate(dateStr);
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            return date.toLocaleDateString('en-US', options);
+        }
+
+        function isExamCompleted(dateStr, timeStr) {
+            const examDate = parseLocalDate(dateStr);
+            const [hours, minutes] = timeStr.split('-')[1].split(':');
+            examDate.setHours(parseInt(hours), parseInt(minutes), 0);
+            return new Date() > examDate;
+        }
+
+        function getCountdown(dateStr, timeStr) {
+            const examDate = parseLocalDate(dateStr);
+            const [hours, minutes] = timeStr.split('-')[0].split(':');
+            examDate.setHours(parseInt(hours), parseInt(minutes), 0);
+
+            const diff = examDate - new Date();
+            if (diff < 0) return null;
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hoursRemaining = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+
+            if (days > 0) {
+                return `${days} day${days > 1 ? 's' : ''} ${hoursRemaining} hour${hoursRemaining !== 1 ? 's' : ''}`;
+            } else if (hoursRemaining > 0) {
+                return `${hoursRemaining} hour${hoursRemaining > 1 ? 's' : ''}`;
+            } else {
+                const minutesRemaining = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                return `${minutesRemaining} minute${minutesRemaining !== 1 ? 's' : ''}`;
+            }
+        }
+
+        function renderExams() {
+            const timeline = document.getElementById('timeline');
+            timeline.innerHTML = '';
+
+            let completed = 0;
+
+            exams.forEach((exam, index) => {
+                const card = document.createElement('div');
+                card.className = 'exam-card';
+
+                if (isExamCompleted(exam.date, exam.time)) {
+                    card.classList.add('completed');
+                    completed++;
+                }
+
+                const countdown = getCountdown(exam.date, exam.time);
+                card.style.animationDelay = `${index * 0.1}s`;
+
+                const professorHtml = exam.professor
+                    ? `<div class="professor">${exam.profile ? `<a href="${exam.profile}" target="_blank">${exam.professor}</a>` : exam.professor}</div>`
+                    : '';
+
+                card.innerHTML = `
+                    <div class="timeline-dot"></div>
+                    <div class="course-code">${exam.code}</div>
+                    ${professorHtml}
+                    <div class="exam-details">
+                        <div class="detail-item">
+                            <div class="detail-label">📅 Date</div>
+                            <div class="detail-value">${formatDate(exam.date)}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">⏰ Time</div>
+                            <div class="detail-value">${exam.time}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">📍 Venue</div>
+                            <div class="detail-value">${exam.venue}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">💺 Seat</div>
+                            <div class="detail-value">${exam.seat}</div>
+                        </div>
+                    </div>
+                    ${countdown ? `<div class="countdown">⏱️ Starts in ${countdown}</div>` : ''}
+                `;
+
+                timeline.appendChild(card);
+            });
+
+            document.getElementById('totalExams').textContent = exams.length;
+            document.getElementById('completedExams').textContent = completed;
+            document.getElementById('remainingExams').textContent = exams.length - completed;
+        }
+
+        function updateCurrentDate() {
+            const now = new Date();
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' };
+            document.getElementById('currentDate').textContent = now.toLocaleDateString('en-US', options);
+        }
+
+        updateCurrentDate();
+        renderExams();
+
+        setInterval(() => {
+            updateCurrentDate();
+            renderExams();
+        }, 60000);
+    </script>
+</body>
+</html>
