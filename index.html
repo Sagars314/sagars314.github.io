@@ -1,1 +1,106 @@
-<p>Nothing to Show</p>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b0d12">
+    <title>Saga3.14 — GitHub</title>
+    <meta name="description" content="A collection of useful tools built with purpose.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
+
+    <header class="navbar">
+        <a href="#" class="logo">
+            <span class="logo-icon"><i class="fa-solid fa-cube"></i></span>
+            <span>Sagar<span class="accent">3.14</span></span>
+        </a>
+
+        <a href="https://github.com/Sagars314"
+           target="_blank" rel="noopener noreferrer" class="github-link">
+            <i class="fa-brands fa-github"></i>
+            <span>GitHub</span>
+        </a>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-badge">
+                <span class="status-dot"></span>
+                PERSONAL TOOL COLLECTION
+            </div>
+
+            <h1>Tools that<br><span class="gradient-text">just work.</span></h1>
+
+            <p class="hero-description">
+                A collection of small, useful tools I've built.
+                Simple, practical, and made to get things done.
+            </p>
+
+            <div class="hero-stats">
+                <div>
+                    <strong id="tool-count">02</strong>
+                    <span>TOOLS</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div>
+                    <strong>FREE</strong>
+                    <span>TO USE</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="tools-section">
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">THE COLLECTION</span>
+                    <h2>Explore tools<span class="accent">.</span></h2>
+                </div>
+                <span class="tool-total" id="visible-count">02 TOOLS</span>
+            </div>
+
+            <div class="search-wrapper">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input
+                    type="text"
+                    id="search"
+                    placeholder="Search for a tool..."
+                    autocomplete="off"
+                >
+                <kbd> / </kbd>
+            </div>
+
+            <div class="filter-list" id="filters">
+                <button class="filter active" data-category="all">All tools</button>
+                <button class="filter" data-category="grabbers">Grabbers</button>
+                <button class="filter" data-category="utilities">Utilities</button>
+            </div>
+
+            <div class="tools-grid" id="tools-grid"></div>
+
+            <div class="empty-state" id="empty-state">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <h3>No tools found</h3>
+                <p>Try searching for something else.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-line"></div>
+        <div class="footer-content">
+            <span>© <span id="year"></span> Sagar3.14</span>
+            <span>Built with <i class="fa-solid fa-heart"></i> and curiosity.</span>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
